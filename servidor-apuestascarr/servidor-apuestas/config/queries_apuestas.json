@@ -1,0 +1,13 @@
+{
+  "listarApuestasPendientes": "SELECT id, monto, cuota FROM apuestas WHERE estado = 'PENDIENTE' ORDER BY id",
+  "listarApuestasPendientesDetalle": "SELECT a.id, ap.nombre AS apostador, e.descripcion AS evento, a.monto, a.cuota, a.estado FROM apuestas a JOIN apostadores ap ON ap.id = a.apostador_id JOIN eventos e ON e.id = a.evento_id WHERE a.estado = 'PENDIENTE' ORDER BY a.id DESC",
+  "actualizarResultadoApuesta": "UPDATE apuestas SET estado = ?, ganancia = ? WHERE id = ?",
+  "listarApostadores": "SELECT id, nombre, correo, saldo FROM apostadores ORDER BY id",
+  "listarEventos": "SELECT id, descripcion, deporte, estado FROM eventos ORDER BY id",
+  "listarApuestas": "SELECT a.id AS apuesta_id, a.apostador_id, ap.nombre AS apostador, a.evento_id, e.descripcion AS evento, a.monto, a.cuota, a.estado AS estado_apuesta, a.ganancia FROM apuestas a JOIN apostadores ap ON ap.id = a.apostador_id JOIN eventos e ON e.id = a.evento_id ORDER BY a.id",
+  "apuestaMasAlta": "SELECT a.id AS apuesta_id, ap.nombre AS apostador, e.descripcion AS evento, a.monto, a.cuota, a.estado AS estado_apuesta, a.ganancia FROM apuestas a JOIN apostadores ap ON ap.id = a.apostador_id JOIN eventos e ON e.id = a.evento_id ORDER BY a.monto DESC, a.id ASC LIMIT 1",
+  "listarGanadores": "SELECT a.id AS apuesta_id, ap.nombre AS apostador, e.descripcion AS evento, a.monto, a.cuota, a.ganancia FROM apuestas a JOIN apostadores ap ON ap.id = a.apostador_id JOIN eventos e ON e.id = a.evento_id WHERE a.estado = ? ORDER BY a.ganancia DESC, a.id ASC",
+  "resumenPorApostador": "SELECT ap.id AS apostador_id, ap.nombre AS apostador, COALESCE(SUM(a.monto), 0) AS total_apostado, COALESCE(SUM(CASE WHEN a.estado = 'GANADA' THEN a.ganancia ELSE 0 END), 0) AS total_ganado FROM apostadores ap LEFT JOIN apuestas a ON a.apostador_id = ap.id GROUP BY ap.id, ap.nombre ORDER BY ap.id",
+  "siguienteIdApuesta": "SELECT COALESCE(MAX(id), 0) + 1 AS id FROM apuestas",
+  "registrarApuesta": "INSERT INTO apuestas (id, apostador_id, evento_id, monto, cuota, estado, ganancia) VALUES (?, ?, ?, ?, ?, ?, ?)"
+}
